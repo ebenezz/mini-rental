@@ -1,0 +1,144 @@
+.register-container {
+  background: radial-gradient(circle at center, #dbd0c2 0%, #dbd0c2 100%);
+  min-height: 100vh;
+}
+
+.register-card {
+  width: 100%;
+  max-width: 440px;
+  padding: 3rem !important;
+  border-radius: 32px !important;
+  box-shadow: 0 20px 40px rgba(58, 16, 18, 0.08) !important;
+  border: 1px solid rgba(219, 208, 194, 0.5) !important;
+  backdrop-filter: blur(20px);
+}
+
+.header-section {
+  .logo-icon {
+    font-size: 3rem;
+    width: 3rem;
+    height: 3rem;
+    color: #3a1012;
+    margin-bottom: 0.5rem;
+  }
+
+  .brand-name {
+    font-size: 3.8rem;
+    color: #3a1012;
+    letter-spacing: -0.02em;
+    margin-bottom: 0.25rem;
+  }
+
+  .brand-remark {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-top: 0.5rem;
+
+    .remark-line {
+      height: 1px;
+      flex: 1;
+      background: linear-gradient(to right, transparent, #d4af37, transparent);
+      max-width: 40px;
+    }
+
+    p {
+      font-family: 'Outfit', sans-serif;
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.15em;
+      color: #d4af37 !important;
+      text-transform: uppercase;
+    }
+  }
+}
+
+::ng-deep {
+  .mat-mdc-form-field {
+    .mat-mdc-text-field-wrapper {
+      background-color: #dbd0c2 !important;
+      border-radius: 16px !important;
+      height: 56px !important;
+      transition: all 0.3s ease;
+      border: 1px solid transparent !important;
+    }
+
+    &.mat-focused .mat-mdc-text-field-wrapper {
+      background-color: white !important;
+      border-color: #d4af37 !important;
+      box-shadow: 0 4px 12px rgba(157, 128, 98, 0.1) !important;
+    }
+
+    .mat-mdc-form-field-subscript-wrapper {
+      display: none;
+    }
+
+    .mat-mdc-form-field-flex {
+      padding: 0 20px !important;
+      align-items: center !important;
+    }
+
+    .mat-mdc-form-field-infix {
+      padding: 0 !important;
+      min-height: auto !important;
+      display: flex;
+      align-items: center;
+    }
+
+    .mat-mdc-form-field-icon-prefix {
+      color: rgba(58, 16, 18, 0.4) !important;
+      margin-right: 12px !important;
+    }
+
+    .visibility-btn {
+      color: rgba(58, 16, 18, 0.3) !important;
+    }
+
+    input {
+      color: #3a1012 !important;
+      font-family: 'Outfit', sans-serif !important;
+      font-size: 1rem !important;
+      
+      &::placeholder {
+        color: rgba(58, 16, 18, 0.25) !important;
+      }
+    }
+  }
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.form-label {
+  font-family: 'Outfit', sans-serif;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: #3a1012;
+  margin-left: 4px;
+}
+
+.register-btn {
+  height: 60px;
+  border-radius: 18px;
+  font-weight: 700;
+  font-size: 1rem;
+  letter-spacing: 0.1em;
+  background-color: #3a1012 !important;
+  color: white !important;
+  margin-top: 1rem;
+  box-shadow: 0 10px 20px rgba(58, 16, 18, 0.2) !important;
+  transition: all 0.3s ease;
+
+  &:hover:not(:disabled) {
+    transform: translateY(-2px);
+    box-shadow: 0 15px 30px rgba(58, 16, 18, 0.25) !important;
+    background-color: #3a1012 !important;
+  }
+
+  &:active {
+    transform: translateY(0);
+  }
+}
