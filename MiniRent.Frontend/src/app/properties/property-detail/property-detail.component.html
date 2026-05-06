@@ -1,0 +1,168 @@
+<div class="detail-container">
+  <div *ngIf="loading" class="d-flex justify-center p-5">
+    <mat-spinner></mat-spinner>
+  </div>
+
+  <div *ngIf="!loading && property">
+    <div class="d-flex justify-between align-center mb-4">
+      <div class="d-flex align-center gap-2">
+        <button mat-icon-button routerLink="/properties">
+          <mat-icon>arrow_back</mat-icon>
+        </button>
+        <h2 class="m-0 font-bold">{{ property.title }}</h2>
+        <button mat-stroked-button color="primary" class="ml-2" (click)="addInquiry()">
+          <mat-icon>mail</mat-icon> Inquiry
+        </button>
+        <button mat-raised-button color="accent" class="ml-2" 
+                *ngIf="auth.isTenant() && property.status === 'Available'" 
+                (click)="rentNow()">
+          <mat-icon>key</mat-icon> Rent Now
+        </button>
+        <!-- Rating Display -->
+        <div class="rating-badge ms-3 d-flex align-center gap-1" *ngIf="property.averageRating > 0">
+          <mat-icon color="warn" class="star-icon">star</mat-icon>
+          <span class="font-bold">{{ property.averageRating | number:'1.1-1' }}</span>
+        </div>
+      </div>
+      
+      <div class="d-flex gap-2" *ngIf="auth.isAdmin()">
+        <button mat-flat-button color="primary" (click)="openEditDialog()">
+          <mat-icon>edit</mat-icon> Edit
+        </button>
+        
+        <button mat-flat-button [matMenuTriggerFor]="statusMenu">
+          <mat-icon>cached</mat-icon> Change Status
+        </button>
+        <mat-menu #statusMenu="matMenu" class="glass-menu">
+          <button mat-menu-item (click)="changeStatus('Available')" [disabled]="property.status === 'Available'">
+            <mat-icon color="primary">check_circle</mat-icon><span>Available</span>
+          </button>
+          <button mat-menu-item (click)="changeStatus('Reserved')" [disabled]="property.status === 'Reserved'">
+            <mat-icon color="accent">bookmark</mat-icon><span>Reserved</span>
+          </button>
+          <button mat-menu-item (click)="changeStatus('Maintenance')" [disabled]="property.status === 'Maintenance'">
+            <mat-icon color="warn">build</mat-icon><span>Maintenance</span>
+          </button>
+        </mat-menu>
+
+        <button mat-flat-button color="warn" (click)="deleteProperty()">
+          <mat-icon>delete</mat-icon> Delete
+        </button>
+      </div>
+    </div>
+    
+    <div class="property-hero mb-4" *ngIf="property.imageUrl">
+      <img [src]="getImageUrl(property.imageUrl)" alt="Property Image" class="hero-img glass-card">
+    </div>
+
+    <div class="grid-layout">
+      <!-- Main Info -->
+      <div class="glass-card p-4 main-info">
+        <div class="d-flex justify-between align-start mb-4">
+          <div>
+            <div class="text-muted mb-1">Address</div>
+            <div class="text-large font-semibold">{{ property.address }}</div>
+          </div>
+          <span class="badge" [ngClass]="{
+            'badge-success': property.status === 'Available',
+            'badge-danger': property.status === 'Rented',
+            'badge-warning': property.status === 'Reserved',
+            'badge-secondary': property.status === 'Maintenance'
+          }">{{ property.status }}</span>
+        </div>
+
+        <mat-divider class="mb-4"></mat-divider>
+
+        <div class="stats-grid">
+          <div class="stat-item">
+            <mat-icon color="primary">square_foot</mat-icon>
+            <div>
+              <div class="text-small text-muted">Area</div>
+              <div class="font-bold">{{ property.areaSqm }} sqm</div>
+            </div>
+          </div>
+          <div class="stat-item">
+            <mat-icon color="primary">king_bed</mat-icon>
+            <div>
+              <div class="text-small text-muted">Bedrooms</div>
+              <div class="font-bold">{{ property.bedrooms }}</div>
+            </div>
+          </div>
+          <div class="stat-item">
+            <mat-icon color="primary">layers</mat-icon>
+            <div>
+              <div class="text-small text-muted">Floor</div>
+              <div class="font-bold">{{ property.floor }}</div>
+            </div>
+          </div>
+          <div class="stat-item">
+            <mat-icon color="accent">payments</mat-icon>
+            <div>
+              <div class="text-small text-muted">Monthly Rent</div>
+              <div class="font-bold text-large text-accent">${{ property.monthlyRent | number:'1.2-2' }}</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="mt-4" *ngIf="property.description">
+          <div class="text-muted mb-1">Description</div>
+          <p class="m-0">{{ property.description }}</p>
+        </div>
+      </div>
+
+      <!-- Audit info & Side (Admin Only) -->
+      <div class="d-flex flex-column gap-4" *ngIf="auth.isAdmin()">
+        <div class="glass-card p-4">
+          <h3 class="mt-0 mb-3 font-semibold">System Info</h3>
+          <div class="d-flex flex-column gap-2 text-small">
+            <div class="d-flex justify-between">
+              <span class="text-muted">Created By:</span>
+              <span>{{ property.createdBy }}</span>
+            </div>
+            <div class="d-flex justify-between">
+              <span class="text-muted">Created At:</span>
+              <span>{{ property.createdAt | date:'medium' }}</span>
+            </div>
+            <div *ngIf="property.updatedBy" class="d-flex justify-between">
+              <span class="text-muted">Last Updated By:</span>
+              <span>{{ property.updatedBy }}</span>
+            </div>
+            <div *ngIf="property.updatedAt" class="d-flex justify-between">
+              <span class="text-muted">Last Updated At:</span>
+              <span>{{ property.updatedAt | date:'medium' }}</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Rental History -->
+        <div class="glass-card p-4">
+          <h3 class="mt-0 mb-3 font-semibold d-flex align-center gap-2">
+            <mat-icon color="primary">history</mat-icon> Last 3 Rentals
+          </h3>
+          
+          <div *ngIf="property.rentalRecords?.length === 0" class="text-muted p-2">
+            No previous rentals.
+          </div>
+
+          <div class="rental-history-list">
+            <div *ngFor="let rental of property.rentalRecords" class="rental-history-item p-2 mb-2 border-radius-sm">
+              <div class="d-flex justify-between font-semibold">
+                <span>{{ rental.tenantName }}</span>
+                <span class="text-success">${{ rental.monthlyRent | number:'1.2-2' }}</span>
+              </div>
+              <div class="text-small text-muted">
+                {{ rental.startDate | date:'shortDate' }} - {{ rental.endDate ? (rental.endDate | date:'shortDate') : 'Present' }}
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Feedback Section -->
+    <div class="mt-4">
+      <app-property-feedback [propertyId]="property.id" [canSubmit]="canSubmitFeedback"></app-property-feedback>
+    </div>
+  </div>
+</div>
+

@@ -1,0 +1,43 @@
+<div class="feedback-section mt-5">
+  <h3 class="font-bold mb-4">Property Feedback</h3>
+
+  <!-- Feedback Form (only for eligible tenants) -->
+  <div class="glass-card mb-5 p-4" *ngIf="canSubmit">
+    <h4 class="mb-3">Leave your review</h4>
+    <div class="rating-stars mb-3">
+      <mat-icon *ngFor="let r of [1,2,3,4,5]" 
+                [class.active]="newFeedback.rating >= r"
+                (click)="setRating(r)">
+        {{ newFeedback.rating >= r ? 'star' : 'star_border' }}
+      </mat-icon>
+      <span class="ms-2 text-muted">{{ newFeedback.rating }} / 5</span>
+    </div>
+    <mat-form-field appearance="outline" class="w-100">
+      <mat-label>Your experience</mat-label>
+      <textarea matInput rows="3" [(ngModel)]="newFeedback.comment" placeholder="Tell us about the property..."></textarea>
+    </mat-form-field>
+    <button mat-raised-button color="primary" [disabled]="submitting || !newFeedback.comment" (click)="submitFeedback()">
+      Submit Review
+    </button>
+  </div>
+
+  <!-- Feedback List -->
+  <div class="feedback-list">
+    <div class="feedback-item mb-4 pb-4 border-bottom" *ngFor="let f of feedbacks">
+      <div class="d-flex justify-between align-center mb-2">
+        <span class="font-semibold">{{ f.tenantName }}</span>
+        <span class="text-small text-muted">{{ f.createdAt | date:'mediumDate' }}</span>
+      </div>
+      <div class="item-rating mb-2">
+        <mat-icon *ngFor="let r of [1,2,3,4,5]" class="small-star" [class.active]="f.rating >= r">
+          {{ f.rating >= r ? 'star' : 'star_border' }}
+        </mat-icon>
+      </div>
+      <p class="m-0 text-muted">{{ f.comment }}</p>
+    </div>
+    <div *ngIf="feedbacks.length === 0" class="text-center p-4 text-muted">
+      No reviews yet for this property.
+    </div>
+  </div>
+</div>
+

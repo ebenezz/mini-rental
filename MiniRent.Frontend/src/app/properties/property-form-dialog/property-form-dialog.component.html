@@ -1,0 +1,97 @@
+<h2 mat-dialog-title class="m-0 font-bold p-4 pb-0">{{ isEdit ? 'Edit Property' : 'Add Property' }}</h2>
+
+<mat-dialog-content class="p-4 pt-3">
+  <div *ngIf="loading" class="d-flex justify-center p-4">
+    <mat-spinner diameter="40"></mat-spinner>
+  </div>
+
+  <form *ngIf="!loading" [formGroup]="form" class="d-flex flex-column gap-4 mt-3">
+    <div class="form-group">
+      <label class="form-label">Property Title*</label>
+      <mat-form-field appearance="fill" class="w-100">
+        <input matInput formControlName="title" placeholder="e.g. Sunny Apartment">
+      </mat-form-field>
+    </div>
+
+    <div class="form-group">
+      <label class="form-label">Full Address*</label>
+      <mat-form-field appearance="fill" class="w-100">
+        <input matInput formControlName="address" placeholder="Enter street, city, etc.">
+      </mat-form-field>
+    </div>
+
+    <div class="d-flex gap-4">
+      <div class="form-group flex-1">
+        <label class="form-label">Monthly Rent ($)*</label>
+        <mat-form-field appearance="fill" class="w-100">
+          <input matInput type="number" formControlName="monthlyRent">
+          <span matPrefix class="mr-1">$</span>
+        </mat-form-field>
+      </div>
+      
+      <div class="form-group flex-1">
+        <label class="form-label">Area (Sqm)*</label>
+        <mat-form-field appearance="fill" class="w-100">
+          <input matInput type="number" formControlName="areaSqm">
+          <span matSuffix class="ml-1">m²</span>
+        </mat-form-field>
+      </div>
+    </div>
+
+    <div class="d-flex gap-4">
+      <div class="form-group flex-1">
+        <label class="form-label">Bedrooms*</label>
+        <mat-form-field appearance="fill" class="w-100">
+          <input matInput type="number" formControlName="bedrooms">
+          <mat-icon matPrefix class="mr-1">bed</mat-icon>
+        </mat-form-field>
+      </div>
+      
+      <div class="form-group flex-1">
+        <label class="form-label">Floor*</label>
+        <mat-form-field appearance="fill" class="w-100">
+          <input matInput type="number" formControlName="floor">
+          <mat-icon matPrefix class="mr-1">layers</mat-icon>
+        </mat-form-field>
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label class="form-label">Description</label>
+      <mat-form-field appearance="fill" class="w-100">
+        <textarea matInput formControlName="description" rows="3" placeholder="Briefly describe the property..."></textarea>
+      </mat-form-field>
+    </div>
+
+    <div class="form-group">
+      <label class="form-label">Property Image</label>
+      <div class="image-upload-container d-flex flex-column align-center justify-center p-4 gap-2" (click)="fileInput.click()">
+        <input type="file" #fileInput hidden (change)="onFileSelected($event)" accept="image/*">
+        
+        <ng-container *ngIf="!imagePreview; else preview">
+          <mat-icon class="upload-icon">add_photo_alternate</mat-icon>
+          <span class="text-muted">Click to upload property image</span>
+        </ng-container>
+        
+        <ng-template #preview>
+          <div class="preview-wrapper">
+            <img [src]="imagePreview" alt="Preview" class="image-preview">
+            <div class="change-overlay">
+              <mat-icon>cached</mat-icon>
+              <span>Change Image</span>
+            </div>
+          </div>
+        </ng-template>
+      </div>
+    </div>
+  </form>
+</mat-dialog-content>
+
+<mat-dialog-actions align="end" class="p-4 pt-0">
+  <button mat-button mat-dialog-close>Cancel</button>
+  <button mat-raised-button color="primary" [disabled]="form.invalid || loading || saving" (click)="save()">
+    <mat-spinner *ngIf="saving" diameter="20" class="mr-2 d-inline-block"></mat-spinner>
+    {{ isEdit ? 'Save Changes' : 'Create Property' }}
+  </button>
+</mat-dialog-actions>
+

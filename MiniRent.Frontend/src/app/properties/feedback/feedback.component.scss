@@ -1,0 +1,28 @@
+.rating-stars {
+  mat-icon {
+    cursor: pointer;
+    color: #dfe6e9;
+    
+    &.active {
+      color: #fdcb6e; // Gold
+    }
+  }
+}
+
+.item-rating {
+  .small-star {
+    font-size: 16px;
+    width: 16px;
+    height: 16px;
+    color: #dfe6e9;
+    
+    &.active {
+      color: #fdcb6e;
+    }
+  }
+}
+
+.feedback-item:last-child {
+  border-bottom: none !important;
+}
+
