@@ -1,0 +1,96 @@
+:host {
+  display: block;
+  background-color: white;
+}
+
+::ng-deep {
+  .mat-mdc-dialog-container {
+    padding: 0 !important;
+    border-radius: 20px !important;
+    overflow: hidden !important;
+  }
+
+  .mat-mdc-dialog-surface {
+    border-radius: 20px !important;
+    background: white !important;
+  }
+
+  .mat-mdc-form-field {
+    .mat-mdc-text-field-wrapper {
+      background-color: #dbd0c2 !important;
+      border-radius: 12px !important;
+      height: 48px !important;
+    }
+
+    .mat-mdc-form-field-subscript-wrapper {
+      display: none;
+    }
+
+    .mat-mdc-form-field-flex {
+      padding-top: 0 !important;
+      align-items: center !important;
+    }
+
+    .mat-mdc-form-field-infix {
+      padding-top: 0 !important;
+      padding-bottom: 0 !important;
+      min-height: auto !important;
+      display: flex;
+      align-items: center;
+    }
+
+    .mat-mdc-form-field-icon-prefix,
+    .mat-mdc-form-field-icon-suffix {
+      color: rgba(58, 16, 18, 0.4);
+      display: flex;
+      align-items: center;
+    }
+
+    input, textarea, mat-select {
+      color: #3a1012 !important;
+      font-family: 'Outfit', sans-serif !important;
+      font-size: 0.95rem !important;
+      
+      &::placeholder {
+        color: rgba(58, 16, 18, 0.3) !important;
+      }
+    }
+
+    textarea.mat-mdc-input-element {
+      padding: 12px 0 !important;
+      margin: 0 !important;
+    }
+  }
+
+  .mat-mdc-dialog-actions {
+    padding: 24px !important;
+    border-top: 1px solid #dbd0c2;
+    
+    button {
+      height: 48px;
+      padding: 0 32px;
+      border-radius: 12px;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+    }
+  }
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.form-label {
+  font-family: 'Outfit', sans-serif;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: #3a1012;
+  margin-left: 4px;
+}
+
+.mr-1 { margin-right: 0.25rem; }
+.ml-1 { margin-left: 0.25rem; }
+.mr-2 { margin-right: 0.5rem; }
+
