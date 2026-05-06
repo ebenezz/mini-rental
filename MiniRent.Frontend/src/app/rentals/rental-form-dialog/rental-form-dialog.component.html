@@ -1,0 +1,89 @@
+<h2 mat-dialog-title class="m-0 font-bold p-4 pb-0">{{ isEdit ? 'Edit Rental' : 'New Rental' }}</h2>
+
+<mat-dialog-content class="p-4 pt-3">
+  <div *ngIf="loading" class="d-flex justify-center p-4">
+    <mat-spinner diameter="40"></mat-spinner>
+  </div>
+
+  <form *ngIf="!loading" [formGroup]="form" class="d-flex flex-column gap-4 mt-3">
+    
+    <div class="form-group" *ngIf="!isEdit">
+      <label class="form-label">Select Property*</label>
+      <mat-form-field appearance="fill" class="w-100">
+        <mat-select formControlName="propertyId" placeholder="Choose a property...">
+          <mat-option *ngFor="let p of availableProperties" [value]="p.id">
+            {{ p.title }} - ${{ p.monthlyRent }}
+          </mat-option>
+        </mat-select>
+      </mat-form-field>
+    </div>
+
+    <div class="d-flex gap-4">
+      <div class="form-group flex-1">
+        <label class="form-label">Tenant Name*</label>
+        <mat-form-field appearance="fill" class="w-100">
+          <input matInput formControlName="tenantName" placeholder="Full name">
+        </mat-form-field>
+      </div>
+      
+      <div class="form-group flex-1">
+        <label class="form-label">Tenant Phone*</label>
+        <div class="d-flex gap-1">
+          <mat-form-field appearance="fill" style="width: 100px;">
+            <mat-select formControlName="countryCode">
+              <mat-option value="+251">+251</mat-option>
+              <mat-option value="+1">+1</mat-option>
+              <mat-option value="+44">+44</mat-option>
+            </mat-select>
+          </mat-form-field>
+          <mat-form-field appearance="fill" class="flex-1">
+            <input matInput formControlName="phoneNumber" placeholder="9 digits (e.g. 911223344)" maxlength="9">
+            <mat-error *ngIf="form.get('phoneNumber')?.hasError('required')">Phone is required</mat-error>
+            <mat-error *ngIf="form.get('phoneNumber')?.hasError('pattern')">Must be exactly 9 digits</mat-error>
+          </mat-form-field>
+        </div>
+      </div>
+    </div>
+
+    <div class="d-flex gap-4" *ngIf="!isEdit">
+      <div class="form-group flex-1">
+        <label class="form-label">Monthly Rent ($)*</label>
+        <mat-form-field appearance="fill" class="w-100">
+          <input matInput type="number" formControlName="monthlyRent">
+          <span matPrefix class="mr-1">$</span>
+        </mat-form-field>
+      </div>
+      
+      <div class="form-group flex-1">
+        <label class="form-label">Security Deposit ($)*</label>
+        <mat-form-field appearance="fill" class="w-100">
+          <input matInput type="number" formControlName="deposit">
+          <span matPrefix class="mr-1">$</span>
+        </mat-form-field>
+      </div>
+    </div>
+
+    <div class="form-group" *ngIf="!isEdit">
+      <label class="form-label">Start Date*</label>
+      <mat-form-field appearance="fill" class="w-100">
+        <input matInput type="date" formControlName="startDate">
+      </mat-form-field>
+    </div>
+
+    <div class="form-group">
+      <label class="form-label">Additional Notes</label>
+      <mat-form-field appearance="fill" class="w-100">
+        <textarea matInput formControlName="notes" rows="3" placeholder="Enter any specific terms or details..."></textarea>
+      </mat-form-field>
+    </div>
+  </form>
+</mat-dialog-content>
+
+<mat-dialog-actions align="end" class="p-4 pt-0">
+  <button mat-button mat-dialog-close>Cancel</button>
+  <button mat-raised-button color="primary" [disabled]="form.invalid || loading || saving" (click)="save()">
+    <mat-spinner *ngIf="saving" diameter="20" class="mr-2 d-inline-block"></mat-spinner>
+    {{ isEdit ? 'Save Changes' : 'Create Rental' }}
+  </button>
+</mat-dialog-actions>
+

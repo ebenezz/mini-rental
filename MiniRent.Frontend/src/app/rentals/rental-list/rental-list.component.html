@@ -1,0 +1,133 @@
+<div class="d-flex justify-between align-center mb-4 mt-2">
+  <h2 class="m-0 font-bold" style="font-family: 'Playfair Display', serif; font-size: 2.2rem; color: #3a1012; letter-spacing: -0.02em;">
+    Rental Records
+  </h2>
+  <button mat-flat-button color="primary" class="add-btn-luxury" (click)="openDialog()" *ngIf="!auth.isTenant()">
+    <mat-icon>add</mat-icon> New Rental
+  </button>
+</div>
+
+<div class="filters-container glass-card mb-4 p-4" *ngIf="!auth.isTenant()">
+  <div class="filter-row">
+    <mat-form-field appearance="fill" class="filter-field">
+      <mat-select [(ngModel)]="filters.propertyId" (selectionChange)="loadRentals()" placeholder="All Properties">
+        <mat-option [value]="null">All Properties</mat-option>
+        <mat-option *ngFor="let p of properties" [value]="p.id">{{ p.title }}</mat-option>
+      </mat-select>
+    </mat-form-field>
+
+    <mat-form-field appearance="fill" class="filter-field-sm">
+      <mat-select [(ngModel)]="filters.isActive" (selectionChange)="loadRentals()" placeholder="Status">
+        <mat-option [value]="null">All Statuses</mat-option>
+        <mat-option [value]="true">Active</mat-option>
+        <mat-option [value]="false">Ended</mat-option>
+      </mat-select>
+    </mat-form-field>
+
+    <mat-form-field appearance="fill" class="filter-field">
+      <input matInput type="date" [(ngModel)]="filters.fromDate" (change)="loadRentals()" placeholder="From Date">
+    </mat-form-field>
+
+    <mat-form-field appearance="fill" class="filter-field">
+      <input matInput type="date" [(ngModel)]="filters.toDate" (change)="loadRentals()" placeholder="To Date">
+    </mat-form-field>
+    
+    <button mat-stroked-button color="accent" (click)="resetFilters()" class="clear-btn">
+      <mat-icon>restart_alt</mat-icon> Reset
+    </button>
+  </div>
+</div>
+
+<div class="glass-card table-container">
+  <div class="loading-shade" *ngIf="loading">
+    <mat-spinner diameter="40"></mat-spinner>
+  </div>
+
+  <table mat-table [dataSource]="dataSource" class="w-100">
+    <!-- Property Column -->
+    <ng-container matColumnDef="property">
+      <th mat-header-cell *matHeaderCellDef> Property </th>
+      <td mat-cell *matCellDef="let r">
+        <div class="font-semibold">{{ r.propertyTitle }}</div>
+      </td>
+    </ng-container>
+
+    <!-- Tenant Column -->
+    <ng-container matColumnDef="tenant">
+      <th mat-header-cell *matHeaderCellDef> Tenant </th>
+      <td mat-cell *matCellDef="let r">
+        <div class="font-semibold">{{ r.tenantName }}</div>
+        <div class="text-small text-muted">{{ r.tenantPhone }}</div>
+      </td>
+    </ng-container>
+
+    <!-- Dates Column -->
+    <ng-container matColumnDef="dates">
+      <th mat-header-cell *matHeaderCellDef> Duration </th>
+      <td mat-cell *matCellDef="let r">
+        <div>{{ r.startDate | date:'shortDate' }} - {{ r.endDate ? (r.endDate | date:'shortDate') : 'Present' }}</div>
+      </td>
+    </ng-container>
+
+    <!-- Rent Column -->
+    <ng-container matColumnDef="rent">
+      <th mat-header-cell *matHeaderCellDef> Monthly Rent </th>
+      <td mat-cell *matCellDef="let r" class="font-semibold text-success">
+        ${{ r.monthlyRent | number:'1.2-2' }}
+      </td>
+    </ng-container>
+
+    <!-- Status Column -->
+    <ng-container matColumnDef="status">
+      <th mat-header-cell *matHeaderCellDef> Status </th>
+      <td mat-cell *matCellDef="let r">
+        <span class="badge" [ngClass]="{
+          'badge-success': r.status === 'Active',
+          'badge-warning': r.status === 'Pending',
+          'badge-secondary': r.status === 'Ended',
+          'badge-danger': r.status === 'Cancelled'
+        }">
+          {{ r.status }}
+        </span>
+      </td>
+    </ng-container>
+
+    <!-- Actions Column -->
+    <ng-container matColumnDef="actions">
+      <th mat-header-cell *matHeaderCellDef></th>
+      <td mat-cell *matCellDef="let r" class="text-right">
+        <button mat-icon-button [matMenuTriggerFor]="actionsMenu">
+          <mat-icon>more_vert</mat-icon>
+        </button>
+        <mat-menu #actionsMenu="matMenu" class="glass-menu">
+          <button mat-menu-item (click)="viewDetails(r)">
+            <mat-icon color="primary">visibility</mat-icon><span>View Details</span>
+          </button>
+          <button mat-menu-item (click)="approveRental(r.id)" *ngIf="r.status === 'Pending' && !auth.isTenant()">
+            <mat-icon color="primary">check_circle</mat-icon><span>Approve Rental</span>
+          </button>
+          <button mat-menu-item (click)="openDialog(r.id)" *ngIf="r.status === 'Active' && !auth.isTenant()">
+            <mat-icon>edit</mat-icon><span>Edit</span>
+          </button>
+          <button mat-menu-item (click)="endRental(r.id)" *ngIf="r.status === 'Active' && !auth.isTenant()">
+            <mat-icon color="warn">stop_circle</mat-icon><span>End Rental</span>
+          </button>
+        </mat-menu>
+      </td>
+    </ng-container>
+
+    <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+    <tr mat-row *matRowDef="let row; columns: displayedColumns;"></tr>
+    <tr class="mat-row" *matNoDataRow>
+      <td class="mat-cell p-4 text-center text-muted" colspan="6">No rental records found.</td>
+    </tr>
+  </table>
+
+  <mat-paginator [length]="totalCount"
+                 [pageSize]="filters.pageSize"
+                 [pageSizeOptions]="[5, 10, 25]"
+                 (page)="onPageChange($event)"
+                 aria-label="Select page">
+  </mat-paginator>
+</div>
+
