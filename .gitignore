@@ -1,0 +1,27 @@
+# .gitignore
+
+## .NET
+[Bb]in/
+[Oo]bj/
+*.user
+*.userosscache
+*.sln.doccache
+.vs/
+.vscode/
+
+## Angular
+dist/
+node_modules/
+.angular/
+.npm/
+*.log
+
+## Database
+*.mdf
+*.ldf
+*.db
+*.sqlite
+
+## OS
+.DS_Store
+Thumbs.db

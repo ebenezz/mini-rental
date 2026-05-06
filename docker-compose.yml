@@ -1,0 +1,27 @@
+services:
+  db:
+    image: mcr.microsoft.com/mssql/server:2022-latest
+    environment:
+      - ACCEPT_EULA=Y
+      - MSSQL_SA_PASSWORD=YourStrongPassword123!
+    ports:
+      - "1433:1433"
+  backend:
+    build:
+      context: .
+      dockerfile: src/MiniRent.Backend/Dockerfile.backend
+    environment:
+      - ConnectionStrings__DefaultConnection=Server=db;Database=MiniRentDb;User Id=sa;Password=YourStrongPassword123!;TrustServerCertificate=True
+      - ASPNETCORE_ENVIRONMENT=Development
+    ports:
+      - "5193:8080"
+    depends_on:
+      - db
+  frontend:
+    build:
+      context: ./MiniRent.Frontend
+      dockerfile: Dockerfile
+    ports:
+      - "4200:80"
+    depends_on:
+      - backend
