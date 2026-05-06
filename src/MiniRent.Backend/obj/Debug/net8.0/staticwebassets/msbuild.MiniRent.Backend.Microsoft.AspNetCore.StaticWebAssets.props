@@ -1,0 +1,58 @@
+﻿<Project>
+  <ItemGroup>
+    <StaticWebAsset Include="$([System.IO.Path]::GetFullPath('$(MSBuildThisFileDirectory)..\staticwebassets\uploads\properties\815524c4-6357-4fe9-99da-9cd44634f5ef.jpg'))">
+      <SourceType>Package</SourceType>
+      <SourceId>MiniRent.Backend</SourceId>
+      <ContentRoot>$(MSBuildThisFileDirectory)..\staticwebassets\</ContentRoot>
+      <BasePath>_content/MiniRent.Backend</BasePath>
+      <RelativePath>uploads/properties/815524c4-6357-4fe9-99da-9cd44634f5ef.jpg</RelativePath>
+      <AssetKind>All</AssetKind>
+      <AssetMode>All</AssetMode>
+      <AssetRole>Primary</AssetRole>
+      <RelatedAsset></RelatedAsset>
+      <AssetTraitName></AssetTraitName>
+      <AssetTraitValue></AssetTraitValue>
+      <Fingerprint>xngm97x8zn</Fingerprint>
+      <Integrity>3TJjwZa8DwZ0gQn3/tmLbZjBCioBHwZWIgIZfQWSPCA=</Integrity>
+      <CopyToOutputDirectory>Never</CopyToOutputDirectory>
+      <CopyToPublishDirectory>PreserveNewest</CopyToPublishDirectory>
+      <OriginalItemSpec>$([System.IO.Path]::GetFullPath('$(MSBuildThisFileDirectory)..\staticwebassets\uploads\properties\815524c4-6357-4fe9-99da-9cd44634f5ef.jpg'))</OriginalItemSpec>
+    </StaticWebAsset>
+    <StaticWebAsset Include="$([System.IO.Path]::GetFullPath('$(MSBuildThisFileDirectory)..\staticwebassets\uploads\properties\b1ce6a66-c295-412f-b26c-3ac8787625f4.jpg'))">
+      <SourceType>Package</SourceType>
+      <SourceId>MiniRent.Backend</SourceId>
+      <ContentRoot>$(MSBuildThisFileDirectory)..\staticwebassets\</ContentRoot>
+      <BasePath>_content/MiniRent.Backend</BasePath>
+      <RelativePath>uploads/properties/b1ce6a66-c295-412f-b26c-3ac8787625f4.jpg</RelativePath>
+      <AssetKind>All</AssetKind>
+      <AssetMode>All</AssetMode>
+      <AssetRole>Primary</AssetRole>
+      <RelatedAsset></RelatedAsset>
+      <AssetTraitName></AssetTraitName>
+      <AssetTraitValue></AssetTraitValue>
+      <Fingerprint>qual7ygzlh</Fingerprint>
+      <Integrity>MhkJ13lte781G5a3rodc0NiYvIKFSPnv5WfkI9NhkSM=</Integrity>
+      <CopyToOutputDirectory>Never</CopyToOutputDirectory>
+      <CopyToPublishDirectory>PreserveNewest</CopyToPublishDirectory>
+      <OriginalItemSpec>$([System.IO.Path]::GetFullPath('$(MSBuildThisFileDirectory)..\staticwebassets\uploads\properties\b1ce6a66-c295-412f-b26c-3ac8787625f4.jpg'))</OriginalItemSpec>
+    </StaticWebAsset>
+    <StaticWebAsset Include="$([System.IO.Path]::GetFullPath('$(MSBuildThisFileDirectory)..\staticwebassets\uploads\properties\ca5eabad-e68f-4ef1-8748-01788e1419aa.jpg'))">
+      <SourceType>Package</SourceType>
+      <SourceId>MiniRent.Backend</SourceId>
+      <ContentRoot>$(MSBuildThisFileDirectory)..\staticwebassets\</ContentRoot>
+      <BasePath>_content/MiniRent.Backend</BasePath>
+      <RelativePath>uploads/properties/ca5eabad-e68f-4ef1-8748-01788e1419aa.jpg</RelativePath>
+      <AssetKind>All</AssetKind>
+      <AssetMode>All</AssetMode>
+      <AssetRole>Primary</AssetRole>
+      <RelatedAsset></RelatedAsset>
+      <AssetTraitName></AssetTraitName>
+      <AssetTraitValue></AssetTraitValue>
+      <Fingerprint>gmb8lsdphc</Fingerprint>
+      <Integrity>2CEzXrcMlQVBnUzYiLniTG1HubX0R6/p4XmhRgTBqZY=</Integrity>
+      <CopyToOutputDirectory>Never</CopyToOutputDirectory>
+      <CopyToPublishDirectory>PreserveNewest</CopyToPublishDirectory>
+      <OriginalItemSpec>$([System.IO.Path]::GetFullPath('$(MSBuildThisFileDirectory)..\staticwebassets\uploads\properties\ca5eabad-e68f-4ef1-8748-01788e1419aa.jpg'))</OriginalItemSpec>
+    </StaticWebAsset>
+  </ItemGroup>
+</Project>

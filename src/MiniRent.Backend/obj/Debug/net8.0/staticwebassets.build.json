@@ -1,0 +1,331 @@
+{
+  "Version": 1,
+  "Hash": "sWaFEQi3uLtyXeWiR8pZtjLvUexiVXsFLdQV8rD/1/A=",
+  "Source": "MiniRent.Backend",
+  "BasePath": "_content/MiniRent.Backend",
+  "Mode": "Default",
+  "ManifestType": "Build",
+  "ReferencedProjectsConfiguration": [],
+  "DiscoveryPatterns": [
+    {
+      "Name": "MiniRent.Backend\\wwwroot",
+      "Source": "MiniRent.Backend",
+      "ContentRoot": "C:\\Users\\Abenezer\\Music\\mini rental\\src\\MiniRent.Backend\\wwwroot\\",
+      "BasePath": "_content/MiniRent.Backend",
+      "Pattern": "**"
+    }
+  ],
+  "Assets": [
+    {
+      "Identity": "C:\\Users\\Abenezer\\Music\\mini rental\\src\\MiniRent.Backend\\wwwroot\\uploads\\properties\\815524c4-6357-4fe9-99da-9cd44634f5ef.jpg",
+      "SourceId": "MiniRent.Backend",
+      "SourceType": "Discovered",
+      "ContentRoot": "C:\\Users\\Abenezer\\Music\\mini rental\\src\\MiniRent.Backend\\wwwroot\\",
+      "BasePath": "_content/MiniRent.Backend",
+      "RelativePath": "uploads/properties/815524c4-6357-4fe9-99da-9cd44634f5ef#[.{fingerprint}]?.jpg",
+      "AssetKind": "All",
+      "AssetMode": "All",
+      "AssetRole": "Primary",
+      "AssetMergeBehavior": "",
+      "AssetMergeSource": "",
+      "RelatedAsset": "",
+      "AssetTraitName": "",
+      "AssetTraitValue": "",
+      "Fingerprint": "xngm97x8zn",
+      "Integrity": "3TJjwZa8DwZ0gQn3/tmLbZjBCioBHwZWIgIZfQWSPCA=",
+      "CopyToOutputDirectory": "Never",
+      "CopyToPublishDirectory": "PreserveNewest",
+      "OriginalItemSpec": "wwwroot\\uploads\\properties\\815524c4-6357-4fe9-99da-9cd44634f5ef.jpg"
+    },
+    {
+      "Identity": "C:\\Users\\Abenezer\\Music\\mini rental\\src\\MiniRent.Backend\\wwwroot\\uploads\\properties\\b1ce6a66-c295-412f-b26c-3ac8787625f4.jpg",
+      "SourceId": "MiniRent.Backend",
+      "SourceType": "Discovered",
+      "ContentRoot": "C:\\Users\\Abenezer\\Music\\mini rental\\src\\MiniRent.Backend\\wwwroot\\",
+      "BasePath": "_content/MiniRent.Backend",
+      "RelativePath": "uploads/properties/b1ce6a66-c295-412f-b26c-3ac8787625f4#[.{fingerprint}]?.jpg",
+      "AssetKind": "All",
+      "AssetMode": "All",
+      "AssetRole": "Primary",
+      "AssetMergeBehavior": "",
+      "AssetMergeSource": "",
+      "RelatedAsset": "",
+      "AssetTraitName": "",
+      "AssetTraitValue": "",
+      "Fingerprint": "qual7ygzlh",
+      "Integrity": "MhkJ13lte781G5a3rodc0NiYvIKFSPnv5WfkI9NhkSM=",
+      "CopyToOutputDirectory": "Never",
+      "CopyToPublishDirectory": "PreserveNewest",
+      "OriginalItemSpec": "wwwroot\\uploads\\properties\\b1ce6a66-c295-412f-b26c-3ac8787625f4.jpg"
+    },
+    {
+      "Identity": "C:\\Users\\Abenezer\\Music\\mini rental\\src\\MiniRent.Backend\\wwwroot\\uploads\\properties\\ca5eabad-e68f-4ef1-8748-01788e1419aa.jpg",
+      "SourceId": "MiniRent.Backend",
+      "SourceType": "Discovered",
+      "ContentRoot": "C:\\Users\\Abenezer\\Music\\mini rental\\src\\MiniRent.Backend\\wwwroot\\",
+      "BasePath": "_content/MiniRent.Backend",
+      "RelativePath": "uploads/properties/ca5eabad-e68f-4ef1-8748-01788e1419aa#[.{fingerprint}]?.jpg",
+      "AssetKind": "All",
+      "AssetMode": "All",
+      "AssetRole": "Primary",
+      "AssetMergeBehavior": "",
+      "AssetMergeSource": "",
+      "RelatedAsset": "",
+      "AssetTraitName": "",
+      "AssetTraitValue": "",
+      "Fingerprint": "gmb8lsdphc",
+      "Integrity": "2CEzXrcMlQVBnUzYiLniTG1HubX0R6/p4XmhRgTBqZY=",
+      "CopyToOutputDirectory": "Never",
+      "CopyToPublishDirectory": "PreserveNewest",
+      "OriginalItemSpec": "wwwroot\\uploads\\properties\\ca5eabad-e68f-4ef1-8748-01788e1419aa.jpg"
+    }
+  ],
+  "Endpoints": [
+    {
+      "Route": "uploads/properties/815524c4-6357-4fe9-99da-9cd44634f5ef.jpg",
+      "AssetFile": "C:\\Users\\Abenezer\\Music\\mini rental\\src\\MiniRent.Backend\\wwwroot\\uploads\\properties\\815524c4-6357-4fe9-99da-9cd44634f5ef.jpg",
+      "Selectors": [],
+      "ResponseHeaders": [
+        {
+          "Name": "Accept-Ranges",
+          "Value": "bytes"
+        },
+        {
+          "Name": "Content-Length",
+          "Value": "10854"
+        },
+        {
+          "Name": "Content-Type",
+          "Value": "image/jpeg"
+        },
+        {
+          "Name": "ETag",
+          "Value": "\"3TJjwZa8DwZ0gQn3/tmLbZjBCioBHwZWIgIZfQWSPCA=\""
+        },
+        {
+          "Name": "Last-Modified",
+          "Value": "Tue, 05 May 2026 20:55:10 GMT"
+        },
+        {
+          "Name": "Cache-Control",
+          "Value": "max-age=3600, must-revalidate"
+        }
+      ],
+      "EndpointProperties": [
+        {
+          "Name": "integrity",
+          "Value": "sha256-3TJjwZa8DwZ0gQn3/tmLbZjBCioBHwZWIgIZfQWSPCA="
+        }
+      ]
+    },
+    {
+      "Route": "uploads/properties/815524c4-6357-4fe9-99da-9cd44634f5ef.xngm97x8zn.jpg",
+      "AssetFile": "C:\\Users\\Abenezer\\Music\\mini rental\\src\\MiniRent.Backend\\wwwroot\\uploads\\properties\\815524c4-6357-4fe9-99da-9cd44634f5ef.jpg",
+      "Selectors": [],
+      "ResponseHeaders": [
+        {
+          "Name": "Accept-Ranges",
+          "Value": "bytes"
+        },
+        {
+          "Name": "Content-Length",
+          "Value": "10854"
+        },
+        {
+          "Name": "Content-Type",
+          "Value": "image/jpeg"
+        },
+        {
+          "Name": "ETag",
+          "Value": "\"3TJjwZa8DwZ0gQn3/tmLbZjBCioBHwZWIgIZfQWSPCA=\""
+        },
+        {
+          "Name": "Last-Modified",
+          "Value": "Tue, 05 May 2026 20:55:10 GMT"
+        },
+        {
+          "Name": "Cache-Control",
+          "Value": "max-age=31536000, immutable"
+        }
+      ],
+      "EndpointProperties": [
+        {
+          "Name": "fingerprint",
+          "Value": "xngm97x8zn"
+        },
+        {
+          "Name": "label",
+          "Value": "uploads/properties/815524c4-6357-4fe9-99da-9cd44634f5ef.jpg"
+        },
+        {
+          "Name": "integrity",
+          "Value": "sha256-3TJjwZa8DwZ0gQn3/tmLbZjBCioBHwZWIgIZfQWSPCA="
+        }
+      ]
+    },
+    {
+      "Route": "uploads/properties/b1ce6a66-c295-412f-b26c-3ac8787625f4.jpg",
+      "AssetFile": "C:\\Users\\Abenezer\\Music\\mini rental\\src\\MiniRent.Backend\\wwwroot\\uploads\\properties\\b1ce6a66-c295-412f-b26c-3ac8787625f4.jpg",
+      "Selectors": [],
+      "ResponseHeaders": [
+        {
+          "Name": "Accept-Ranges",
+          "Value": "bytes"
+        },
+        {
+          "Name": "Content-Length",
+          "Value": "6497"
+        },
+        {
+          "Name": "Content-Type",
+          "Value": "image/jpeg"
+        },
+        {
+          "Name": "ETag",
+          "Value": "\"MhkJ13lte781G5a3rodc0NiYvIKFSPnv5WfkI9NhkSM=\""
+        },
+        {
+          "Name": "Last-Modified",
+          "Value": "Tue, 05 May 2026 20:55:43 GMT"
+        },
+        {
+          "Name": "Cache-Control",
+          "Value": "max-age=3600, must-revalidate"
+        }
+      ],
+      "EndpointProperties": [
+        {
+          "Name": "integrity",
+          "Value": "sha256-MhkJ13lte781G5a3rodc0NiYvIKFSPnv5WfkI9NhkSM="
+        }
+      ]
+    },
+    {
+      "Route": "uploads/properties/b1ce6a66-c295-412f-b26c-3ac8787625f4.qual7ygzlh.jpg",
+      "AssetFile": "C:\\Users\\Abenezer\\Music\\mini rental\\src\\MiniRent.Backend\\wwwroot\\uploads\\properties\\b1ce6a66-c295-412f-b26c-3ac8787625f4.jpg",
+      "Selectors": [],
+      "ResponseHeaders": [
+        {
+          "Name": "Accept-Ranges",
+          "Value": "bytes"
+        },
+        {
+          "Name": "Content-Length",
+          "Value": "6497"
+        },
+        {
+          "Name": "Content-Type",
+          "Value": "image/jpeg"
+        },
+        {
+          "Name": "ETag",
+          "Value": "\"MhkJ13lte781G5a3rodc0NiYvIKFSPnv5WfkI9NhkSM=\""
+        },
+        {
+          "Name": "Last-Modified",
+          "Value": "Tue, 05 May 2026 20:55:43 GMT"
+        },
+        {
+          "Name": "Cache-Control",
+          "Value": "max-age=31536000, immutable"
+        }
+      ],
+      "EndpointProperties": [
+        {
+          "Name": "fingerprint",
+          "Value": "qual7ygzlh"
+        },
+        {
+          "Name": "label",
+          "Value": "uploads/properties/b1ce6a66-c295-412f-b26c-3ac8787625f4.jpg"
+        },
+        {
+          "Name": "integrity",
+          "Value": "sha256-MhkJ13lte781G5a3rodc0NiYvIKFSPnv5WfkI9NhkSM="
+        }
+      ]
+    },
+    {
+      "Route": "uploads/properties/ca5eabad-e68f-4ef1-8748-01788e1419aa.gmb8lsdphc.jpg",
+      "AssetFile": "C:\\Users\\Abenezer\\Music\\mini rental\\src\\MiniRent.Backend\\wwwroot\\uploads\\properties\\ca5eabad-e68f-4ef1-8748-01788e1419aa.jpg",
+      "Selectors": [],
+      "ResponseHeaders": [
+        {
+          "Name": "Accept-Ranges",
+          "Value": "bytes"
+        },
+        {
+          "Name": "Content-Length",
+          "Value": "6945"
+        },
+        {
+          "Name": "Content-Type",
+          "Value": "image/jpeg"
+        },
+        {
+          "Name": "ETag",
+          "Value": "\"2CEzXrcMlQVBnUzYiLniTG1HubX0R6/p4XmhRgTBqZY=\""
+        },
+        {
+          "Name": "Last-Modified",
+          "Value": "Tue, 05 May 2026 20:55:28 GMT"
+        },
+        {
+          "Name": "Cache-Control",
+          "Value": "max-age=31536000, immutable"
+        }
+      ],
+      "EndpointProperties": [
+        {
+          "Name": "fingerprint",
+          "Value": "gmb8lsdphc"
+        },
+        {
+          "Name": "label",
+          "Value": "uploads/properties/ca5eabad-e68f-4ef1-8748-01788e1419aa.jpg"
+        },
+        {
+          "Name": "integrity",
+          "Value": "sha256-2CEzXrcMlQVBnUzYiLniTG1HubX0R6/p4XmhRgTBqZY="
+        }
+      ]
+    },
+    {
+      "Route": "uploads/properties/ca5eabad-e68f-4ef1-8748-01788e1419aa.jpg",
+      "AssetFile": "C:\\Users\\Abenezer\\Music\\mini rental\\src\\MiniRent.Backend\\wwwroot\\uploads\\properties\\ca5eabad-e68f-4ef1-8748-01788e1419aa.jpg",
+      "Selectors": [],
+      "ResponseHeaders": [
+        {
+          "Name": "Accept-Ranges",
+          "Value": "bytes"
+        },
+        {
+          "Name": "Content-Length",
+          "Value": "6945"
+        },
+        {
+          "Name": "Content-Type",
+          "Value": "image/jpeg"
+        },
+        {
+          "Name": "ETag",
+          "Value": "\"2CEzXrcMlQVBnUzYiLniTG1HubX0R6/p4XmhRgTBqZY=\""
+        },
+        {
+          "Name": "Last-Modified",
+          "Value": "Tue, 05 May 2026 20:55:28 GMT"
+        },
+        {
+          "Name": "Cache-Control",
+          "Value": "max-age=3600, must-revalidate"
+        }
+      ],
+      "EndpointProperties": [
+        {
+          "Name": "integrity",
+          "Value": "sha256-2CEzXrcMlQVBnUzYiLniTG1HubX0R6/p4XmhRgTBqZY="
+        }
+      ]
+    }
+  ]
+}
