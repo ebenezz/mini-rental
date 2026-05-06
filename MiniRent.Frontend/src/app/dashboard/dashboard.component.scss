@@ -1,0 +1,129 @@
+.dashboard-grid {
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  gap: 2rem;
+  margin-top: 1rem;
+}
+
+.metric-card {
+  grid-column: span 12;
+  padding: 2rem;
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  background: #fdfdfd; // keeping white inside cards for contrast is usually acceptable, but let's use a very light tint of the secondary or just white. I'll use white for contrast.
+  border: 1px solid rgba(219, 208, 194, 0.8); // dbd0c2
+
+  &:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 12px 30px rgba(58, 16, 18, 0.08); // 3a1012
+  }
+
+  @media (min-width: 640px) { grid-column: span 6; }
+  @media (min-width: 1024px) { grid-column: span 4; }
+  @media (min-width: 1440px) { grid-column: span 3; }
+}
+
+.metric-icon {
+  width: 64px;
+  height: 64px;
+  border-radius: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  
+  mat-icon {
+    font-size: 32px;
+    width: 32px;
+    height: 32px;
+    color: white;
+  }
+
+  &.bg-maroon {
+    background: linear-gradient(135deg, #3a1012 0%, rgba(58, 16, 18, 0.8) 100%);
+    box-shadow: 0 8px 20px rgba(58, 16, 18, 0.2);
+  }
+
+  &.bg-gold {
+    background: linear-gradient(135deg, #d4af37 0%, #9d8062 100%);
+    box-shadow: 0 8px 20px rgba(212, 175, 55, 0.2);
+  }
+}
+
+.metric-content {
+  display: flex;
+  flex-direction: column;
+}
+
+.metric-label {
+  color: #9d8062;
+  font-size: 0.8rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  margin-bottom: 8px;
+}
+
+.metric-value {
+  font-size: 2.25rem;
+  font-weight: 700;
+  color: #3a1012;
+  line-height: 1;
+  font-family: 'Playfair Display', serif;
+}
+
+.activity-feed {
+  grid-column: span 12;
+  margin-top: 1rem;
+  padding: 2.5rem !important;
+
+  h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.5rem;
+    color: #3a1012;
+  }
+}
+
+.activity-list {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  margin-top: 2rem;
+}
+
+.activity-item {
+  padding-bottom: 1.5rem;
+  border-bottom: 1px solid rgba(219, 208, 194, 0.5); // dbd0c2
+  
+  &:last-child {
+    border-bottom: none;
+    padding-bottom: 0;
+  }
+}
+
+.activity-icon-sm {
+  width: 48px;
+  height: 48px;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(219, 208, 194, 0.2);
+  border: 1px solid rgba(219, 208, 194, 0.5);
+
+  mat-icon { 
+    color: #d4af37;
+    font-size: 20px;
+    width: 20px;
+    height: 20px;
+  }
+  
+  &.rental { background: rgba(58, 16, 18, 0.05); mat-icon { color: #3a1012; } }
+  &.inquiry { background: rgba(212, 175, 55, 0.05); mat-icon { color: #d4af37; } }
+}
+
+.text-small { font-size: 0.8rem; color: #9d8062; }
+.text-body { font-size: 1rem; font-weight: 500; color: #3a1012; margin-bottom: 4px; }
+
+

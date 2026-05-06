@@ -1,0 +1,258 @@
+@use '@angular/material' as mat;
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Outfit:wght@300;400;500;600&family=Pinyon+Script&display=swap');
+@import url('https://fonts.googleapis.com/icon?family=Material+Icons+Outlined');
+
+@include mat.core();
+
+// Define our custom theme using M3 syntax
+$my-theme: mat.define-theme((
+  color: (
+    theme-type: light,
+    primary: mat.$red-palette,
+    tertiary: mat.$yellow-palette,
+  ),
+  typography: (
+    brand-family: 'Playfair Display',
+    plain-family: 'Outfit',
+  ),
+  density: (
+    scale: 0
+  )
+));
+
+// Apply the theme to all components
+html {
+  @include mat.all-component-themes($my-theme);
+}
+
+// Modern Luxury Palette
+// Primary: #3a1012 (Deep Burgundy)
+// Accent: #d4af37 (Gold)
+// Secondary 1: #dbd0c2 (Cream/Beige)
+// Secondary 2: #9d8062 (Medium Tan/Gold)
+
+html, body {
+  height: 100%;
+  margin: 0;
+  font-family: 'Outfit', sans-serif;
+  background-color: #dbd0c2; 
+  color: #3a1012;
+  overflow-x: hidden;
+}
+
+body {
+  background-image: radial-gradient(circle at 10% 20%, rgba(58, 16, 18, 0.05) 0%, transparent 40%),
+                    radial-gradient(circle at 90% 80%, rgba(212, 175, 55, 0.08) 0%, transparent 40%);
+  background-attachment: fixed;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+h1, h2, h3 {
+  font-family: 'Playfair Display', serif;
+  color: #3a1012;
+  margin-top: 0;
+}
+
+// Utility Classes
+.d-flex { display: flex; }
+.flex-column { flex-direction: column; }
+.justify-between { justify-content: space-between; }
+.justify-center { justify-content: center; }
+.align-center { align-items: center; }
+.flex-1 { flex: 1; }
+.gap-1 { gap: 0.5rem; }
+.gap-2 { gap: 1rem; }
+.gap-3 { gap: 1.5rem; }
+.gap-4 { gap: 2rem; }
+
+.m-0 { margin: 0; }
+.mt-2 { margin-top: 1rem; }
+.mb-1 { margin-bottom: 0.5rem; }
+.mb-2 { margin-bottom: 1rem; }
+.mb-4 { margin-bottom: 2rem; }
+
+.p-2 { padding: 1rem; }
+.p-3 { padding: 1.5rem; }
+.p-4 { padding: 2rem; }
+
+.w-100 { width: 100%; }
+.h-100 { height: 100%; }
+
+.text-muted { color: #9d8062; }
+.text-primary { color: #3a1012; }
+.text-accent { color: #d4af37; }
+.font-semibold { font-weight: 600; }
+.font-bold { font-weight: 700; }
+.font-script { font-family: 'Pinyon Script', cursive; }
+
+// Modern Card
+.glass-card {
+  background: #fdfdfd;
+  border: 1px solid rgba(219, 208, 194, 0.8);
+  border-radius: 16px;
+  box-shadow: 0 4px 20px rgba(58, 16, 18, 0.05);
+  overflow: hidden;
+}
+
+// Table Styling
+.mat-mdc-table {
+  background: transparent !important;
+}
+.mat-mdc-header-cell {
+  background: #dbd0c2 !important;
+  color: #3a1012 !important;
+  font-weight: 600 !important;
+  font-size: 0.7rem !important;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  padding: 16px !important;
+}
+.mat-mdc-cell {
+  padding: 16px !important;
+  border-bottom: 1px solid rgba(219, 208, 194, 0.5) !important;
+}
+
+// Form Field Overrides (Polished)
+.mat-mdc-form-field {
+  .mat-mdc-text-field-wrapper {
+    background-color: white !important;
+    border-radius: 12px 12px 0 0 !important;
+    padding-top: 16px !important;
+    padding-bottom: 8px !important;
+  }
+  
+  &.mat-form-field-appearance-outline {
+    .mdc-notched-outline__leading,
+    .mdc-notched-outline__notch,
+    .mdc-notched-outline__trailing {
+      border-color: #dbd0c2 !important;
+    }
+    
+    &:hover .mdc-notched-outline__leading,
+    &:hover .mdc-notched-outline__notch,
+    &:hover .mdc-notched-outline__trailing {
+      border-color: #9d8062 !important;
+    }
+    
+    &.mat-focused .mdc-notched-outline__leading,
+    &.mat-focused .mdc-notched-outline__notch,
+    &.mat-focused .mdc-notched-outline__trailing {
+      border-color: #3a1012 !important;
+      border-width: 2px !important;
+    }
+  }
+}
+
+// Badge Design (Strictly matching palette)
+.badge {
+  padding: 8px 16px;
+  border-radius: 30px;
+  font-size: 0.8rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+  display: inline-block;
+  
+  &.badge-success { background: #d4af37; color: #3a1012; } // Available: Gold with Burgundy text for high visibility
+  &.badge-danger { background: #3a1012; color: white; }    // Rented: Deep Burgundy with White text
+  &.badge-warning { background: #9d8062; color: white; }   // Reserved: Tan with White text
+  &.badge-secondary { background: #dbd0c2; color: #3a1012; } // Maintenance: Cream with Burgundy text
+  &.badge-info { background: #dbd0c2; color: #3a1012; border: 1px solid #9d8062; }
+}
+
+// Toolbar
+.mat-toolbar {
+  background: #3a1012 !important;
+  color: #dbd0c2 !important;
+  box-shadow: 0 4px 12px rgba(58, 16, 18, 0.2);
+}
+
+// Override Material Buttons to strictly use palette (Remove Blue/Orange)
+.mdc-button.mat-mdc-button, 
+.mdc-button.mat-mdc-raised-button, 
+.mdc-button.mat-mdc-unelevated-button,
+.mat-mdc-icon-button {
+  border-radius: 8px !important;
+}
+
+.add-btn-luxury {
+  border-radius: 20px !important;
+  padding: 4px 24px !important;
+  font-weight: 600 !important;
+  letter-spacing: 0.05em !important;
+}
+
+.mat-mdc-raised-button.mat-primary, 
+.mat-mdc-flat-button.mat-primary {
+  background-color: #3a1012 !important;
+  color: #dbd0c2 !important;
+}
+
+.mat-mdc-button.mat-primary,
+.mat-mdc-outlined-button.mat-primary,
+.mat-mdc-icon-button.mat-primary {
+  color: #3a1012 !important;
+}
+
+.mat-mdc-raised-button.mat-accent, 
+.mat-mdc-flat-button.mat-accent {
+  background-color: #d4af37 !important;
+  color: #3a1012 !important;
+}
+
+.mat-mdc-button.mat-accent,
+.mat-mdc-outlined-button.mat-accent,
+.mat-mdc-icon-button.mat-accent {
+  color: #d4af37 !important;
+}
+
+.mat-mdc-raised-button.mat-warn, 
+.mat-mdc-flat-button.mat-warn,
+.mat-mdc-icon-button.mat-warn {
+  color: #9d8062 !important; // Re-map warn to secondary tan
+}
+
+// Backgrounds
+.bg-primary { background-color: #3a1012 !important; color: #dbd0c2 !important; }
+.bg-success { background-color: #9d8062 !important; color: white !important; }
+.bg-accent { background-color: #d4af37 !important; color: #3a1012 !important; }
+
+// Dialog & Overlay Polishing
+.glass-dialog {
+  .mat-mdc-dialog-container {
+    padding: 0 !important;
+    border-radius: 4px !important; // architectural sharp edges
+    overflow: hidden !important;
+    box-shadow: 0 25px 50px -12px rgba(58, 16, 18, 0.5) !important;
+  }
+  .mat-mdc-dialog-surface {
+    border-radius: 4px !important;
+    background: #f8f5f2 !important;
+  }
+}
+
+.glass-snackbar {
+  background: #3a1012 !important;
+  color: #dbd0c2 !important;
+  border: 1px solid rgba(212, 175, 55, 0.3) !important;
+  border-radius: 4px !important;
+  font-family: 'Outfit', sans-serif !important;
+  
+  .mdc-snackbar__label {
+    font-weight: 500 !important;
+  }
+  
+  .mat-mdc-snack-bar-action {
+    color: #d4af37 !important;
+    font-weight: 700 !important;
+  }
+}
+
+// Scrollbar
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: #dbd0c2; }
+::-webkit-scrollbar-thumb { background: #9d8062; border-radius: 0; } // matching sharp style

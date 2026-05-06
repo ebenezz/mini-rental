@@ -1,0 +1,141 @@
+<div class="app-container" *ngIf="authService.currentUser$ | async as user; else loginView">
+  <mat-sidenav-container class="h-100">
+    <mat-sidenav mode="side" [opened]="isSidebarVisible" class="sidebar mat-elevation-z2">
+      <div class="sidebar-header p-4 d-flex align-center justify-between">
+        <div class="d-flex align-center gap-2 logo-container">
+          <mat-icon class="text-accent">apartment</mat-icon>
+          <span class="font-bold">MiniRent</span>
+        </div>
+        <button mat-icon-button (click)="toggleSidebar()" class="toggle-btn-sidebar" matTooltip="Hide Sidebar">
+          <mat-icon>menu_open</mat-icon>
+        </button>
+      </div>
+
+      <mat-nav-list class="nav-links mt-2">
+        <!-- Dashboard Link (Role-aware) -->
+        <a mat-list-item [routerLink]="user.role === 'Tenant' ? '/tenant-dashboard' : '/dashboard'" routerLinkActive="active-link">
+          <mat-icon matListItemIcon>dashboard</mat-icon>
+          <span matListItemTitle>Dashboard</span>
+        </a>
+
+        <!-- Public/Shared Links -->
+        <a mat-list-item routerLink="/properties" routerLinkActive="active-link">
+          <mat-icon matListItemIcon>business</mat-icon>
+          <span matListItemTitle>Properties</span>
+        </a>
+
+        <!-- Role-specific Labels -->
+        <a mat-list-item routerLink="/rentals" routerLinkActive="active-link">
+          <mat-icon matListItemIcon>receipt_long</mat-icon>
+          <span matListItemTitle>{{ user.role === 'Tenant' ? 'My Lease' : 'Rentals' }}</span>
+        </a>
+        <a mat-list-item routerLink="/inquiries" routerLinkActive="active-link">
+          <mat-icon matListItemIcon>contact_mail</mat-icon>
+          <span matListItemTitle>{{ user.role === 'Tenant' ? 'My Inquiries' : 'Inquiries' }}</span>
+        </a>
+
+        <!-- Admin Only -->
+        <a mat-list-item *ngIf="user.role === 'Admin'" routerLink="/users" routerLinkActive="active-link">
+          <mat-icon matListItemIcon>people</mat-icon>
+          <span matListItemTitle>User Management</span>
+        </a>
+      </mat-nav-list>
+
+      <div class="sidebar-footer p-4">
+        <div class="user-info d-flex align-center gap-3">
+          <mat-icon class="text-muted">account_circle</mat-icon>
+          <div class="d-flex flex-column">
+            <span class="username">{{ user.fullName }}</span>
+            <span class="role">{{ user.role }}</span>
+          </div>
+        </div>
+        <button mat-button color="warn" (click)="logout()" class="w-100 mt-4">
+          <mat-icon>logout</mat-icon> Logout
+        </button>
+      </div>
+    </mat-sidenav>
+
+    <mat-sidenav-content class="content-area">
+      <header class="top-header p-2 d-flex align-center justify-between">
+        <div class="d-flex align-center">
+          <button mat-icon-button (click)="toggleSidebar()" class="mr-2 toggle-btn" *ngIf="!isSidebarVisible">
+            <mat-icon>menu</mat-icon>
+          </button>
+          <div class="global-search ml-2">
+            <mat-form-field appearance="fill" class="search-field">
+              <mat-icon matPrefix>search</mat-icon>
+              <input type="text" matInput placeholder="Quick search..." [formControl]="searchControl" [matAutocomplete]="auto">
+              <mat-autocomplete #auto="matAutocomplete" (optionSelected)="onSearchSelect($event)">
+                <mat-option *ngFor="let res of searchResults$ | async" [value]="res">
+                  <div class="d-flex justify-between align-center">
+                    <div>
+                      <div class="font-semibold">{{ res.title }}</div>
+                      <div class="text-tiny text-muted">{{ res.description }}</div>
+                    </div>
+                    <span class="badge badge-tiny bg-accent">{{ res.type }}</span>
+                  </div>
+                </mat-option>
+              </mat-autocomplete>
+            </mat-form-field>
+          </div>
+        </div>
+
+        <div class="d-flex align-center gap-2">
+          <!-- Notification Button with Badge -->
+          <button mat-icon-button [matMenuTriggerFor]="notifMenu" class="notif-btn">
+            <mat-icon [matBadge]="notificationService.unreadCount$ | async" 
+                      [matBadgeHidden]="(notificationService.unreadCount$ | async) === 0"
+                      matBadgeColor="warn" 
+                      matBadgeSize="small">notifications</mat-icon>
+          </button>
+          
+          <mat-menu #notifMenu="matMenu" class="notif-dropdown-menu">
+            <div class="notif-container glass-effect" (click)="$event.stopPropagation()">
+              <div class="notif-header d-flex justify-between align-center p-3">
+                <span class="header-title">Recent Alerts</span>
+                <button mat-button class="mark-all-btn" (click)="markAllAsRead()">
+                  Mark all as read
+                </button>
+              </div>
+              <mat-divider class="divider-gold"></mat-divider>
+              
+              <div class="notif-list custom-scrollbar">
+                <div *ngIf="(notificationService.notifications$ | async)?.length === 0" class="empty-state p-4 text-center">
+                  <mat-icon class="text-muted mb-2">notifications_none</mat-icon>
+                  <p>All caught up!</p>
+                </div>
+
+                <div *ngFor="let n of notificationService.notifications$ | async" 
+                     class="notif-item" 
+                     [class.unread]="!n.isRead"
+                     (click)="markAsRead(n.id)">
+                  <div class="item-content d-flex gap-3">
+                    <div class="status-indicator">
+                      <div class="dot" *ngIf="!n.isRead"></div>
+                    </div>
+                    <div class="text-content">
+                      <div class="item-title">{{ n.title }}</div>
+                      <div class="item-msg">{{ n.message }}</div>
+                      <div class="item-time">{{ n.createdAt | date:'MMM d, h:mm a' }}</div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </mat-menu>
+
+          <button mat-icon-button (click)="openProfileDialog()" matTooltip="Account Settings"><mat-icon>settings</mat-icon></button>
+        </div>
+      </header>
+
+      <main class="p-4">
+        <router-outlet></router-outlet>
+      </main>
+    </mat-sidenav-content>
+  </mat-sidenav-container>
+</div>
+
+<ng-template #loginView>
+  <router-outlet></router-outlet>
+</ng-template>
+

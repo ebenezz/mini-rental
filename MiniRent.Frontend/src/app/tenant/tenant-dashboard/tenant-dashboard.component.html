@@ -1,0 +1,105 @@
+<div class="container p-4">
+  <div class="welcome-section mb-5 d-flex justify-between align-end">
+    <div>
+      <h1 class="font-bold mb-1">Welcome, {{ auth.currentUserValue?.fullName }}</h1>
+      <p class="text-muted m-0">Your personal rental hub at MiniRent.</p>
+    </div>
+    <div class="quick-stats d-flex gap-3" *ngIf="!loading">
+      <div class="glass-card p-3 text-center min-w-100">
+        <span class="d-block font-bold text-large">{{ myInquiries.length }}</span>
+        <span class="text-tiny text-muted uppercase tracking-wider">Inquiries</span>
+      </div>
+      <div class="glass-card p-3 text-center min-w-100">
+        <span class="d-block font-bold text-large text-primary">{{ myRentals.length }}</span>
+        <span class="text-tiny text-muted uppercase tracking-wider">Rentals</span>
+      </div>
+    </div>
+  </div>
+
+  <div *ngIf="loading" class="d-flex justify-center p-5">
+    <mat-spinner diameter="50"></mat-spinner>
+  </div>
+
+  <div class="row g-4" *ngIf="!loading">
+    <!-- Active Lease Card -->
+    <div class="col-lg-7">
+      <h2 class="section-title">Current Residence</h2>
+      <mat-card class="active-lease-card glass-card" *ngIf="getActiveLease() as lease; else noLease">
+        <div class="lease-header-img" [style.backgroundImage]="'url(' + getImageUrl(lease.propertyImageUrl) + ')'">
+          <div class="status-overlay">ACTIVE LEASE</div>
+        </div>
+        
+        <mat-card-content class="p-4">
+          <div class="d-flex justify-between align-start mb-4">
+            <div>
+              <h3 class="m-0 font-bold text-large">{{ lease.propertyTitle }}</h3>
+              <p class="text-muted m-0"><mat-icon class="text-tiny align-middle">location_on</mat-icon> {{ lease.propertyAddress }}</p>
+            </div>
+            <button mat-stroked-button color="primary" [routerLink]="['/properties', lease.propertyId]">
+              Details
+            </button>
+          </div>
+
+          <mat-divider class="mb-4"></mat-divider>
+
+          <div class="lease-details">
+            <div class="detail-item rent">
+              <span class="label">Monthly Payment</span>
+              <span class="value">{{ lease.monthlyRent | currency }}</span>
+            </div>
+            <div class="detail-item">
+              <span class="label">Lease Started</span>
+              <span class="value">{{ lease.startDate | date:'mediumDate' }}</span>
+            </div>
+            <div class="detail-item">
+              <span class="label">Security Deposit</span>
+              <span class="value">{{ lease.deposit | currency }}</span>
+            </div>
+            <div class="detail-item">
+              <span class="label">Total Paid to Date</span>
+              <span class="value text-success">{{ lease.totalPaid | currency }}</span>
+            </div>
+          </div>
+        </mat-card-content>
+      </mat-card>
+
+      <ng-template #noLease>
+        <div class="empty-state text-center">
+          <mat-icon class="large-icon mb-3">meeting_room</mat-icon>
+          <h3 class="m-0 font-bold">No active lease found</h3>
+          <p class="text-muted mb-4">Explore our luxury listings to find your next home.</p>
+          <button mat-raised-button color="primary" routerLink="/properties">
+            Browse Properties
+          </button>
+        </div>
+      </ng-template>
+    </div>
+
+    <!-- Inquiry List -->
+    <div class="col-lg-5">
+      <h2 class="section-title">Inquiry Status</h2>
+      <div class="inquiry-list" *ngIf="myInquiries.length > 0; else noInquiries">
+        <div *ngFor="let i of myInquiries" class="inquiry-card glass-card">
+          <div class="inquiry-info">
+            <span class="prop-title">{{ i.propertyTitle || 'General Inquiry' }}</span>
+            <span class="date">{{ i.createdAt | date:'mediumDate' }}</span>
+          </div>
+          <span class="badge" [ngClass]="{
+            'badge-info': i.status === 'New',
+            'badge-warning': i.status === 'Contacted',
+            'badge-success': i.status === 'Converted',
+            'badge-danger': i.status === 'Rejected'
+          }">{{ i.status }}</span>
+        </div>
+      </div>
+      
+      <ng-template #noInquiries>
+        <div class="glass-card p-5 text-center text-muted">
+          <p>No inquiries sent yet.</p>
+          <button mat-button color="primary" routerLink="/properties">View Catalog</button>
+        </div>
+      </ng-template>
+    </div>
+  </div>
+</div>
+

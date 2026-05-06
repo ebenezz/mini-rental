@@ -1,0 +1,115 @@
+<div class="d-flex justify-between align-center mb-4">
+  <h2 class="m-0 font-bold">Dashboard Overview</h2>
+  <span class="text-muted">{{ currentDate | date:'fullDate' }}</span>
+</div>
+
+<div *ngIf="loading" class="d-flex justify-center p-4">
+  <mat-spinner diameter="40"></mat-spinner>
+</div>
+
+<div *ngIf="!loading && data" class="dashboard-grid">
+  <!-- Key Metrics -->
+  <div class="glass-card metric-card">
+    <div class="metric-icon bg-maroon">
+      <mat-icon>apartment</mat-icon>
+    </div>
+    <div class="metric-content">
+      <span class="metric-label">Total Properties</span>
+      <span class="metric-value">{{ data.totalProperties }}</span>
+    </div>
+  </div>
+
+  <div class="glass-card metric-card">
+    <div class="metric-icon bg-gold">
+      <mat-icon>check_circle</mat-icon>
+    </div>
+    <div class="metric-content">
+      <span class="metric-label">Available</span>
+      <span class="metric-value">{{ data.availableProperties }}</span>
+    </div>
+  </div>
+
+  <div class="glass-card metric-card">
+    <div class="metric-icon bg-maroon">
+      <mat-icon>key</mat-icon>
+    </div>
+    <div class="metric-content">
+      <span class="metric-label">Rented</span>
+      <span class="metric-value">{{ data.rentedProperties }}</span>
+    </div>
+  </div>
+
+  <div class="glass-card metric-card">
+    <div class="metric-icon bg-gold">
+      <mat-icon>attach_money</mat-icon>
+    </div>
+    <div class="metric-content">
+      <span class="metric-label">Monthly Revenue</span>
+      <span class="metric-value">${{ data.totalMonthlyRevenue | number:'1.2-2' }}</span>
+    </div>
+  </div>
+
+  <div class="glass-card metric-card highlight-card">
+    <div class="metric-icon bg-maroon">
+      <mat-icon>payments</mat-icon>
+    </div>
+    <div class="metric-content">
+      <span class="metric-label">Total Revenue</span>
+      <span class="metric-value">${{ data.totalLifetimeRevenue | number:'1.2-2' }}</span>
+    </div>
+  </div>
+
+  <div class="glass-card metric-card">
+    <div class="metric-icon bg-maroon">
+      <mat-icon>mail</mat-icon>
+    </div>
+    <div class="metric-content">
+      <span class="metric-label">New Inquiries</span>
+      <span class="metric-value">{{ data.newInquiriesThisMonth }}</span>
+    </div>
+  </div>
+
+  <div class="glass-card metric-card">
+    <div class="metric-icon bg-gold">
+      <mat-icon>bookmark</mat-icon>
+    </div>
+    <div class="metric-content">
+      <span class="metric-label">Reserved</span>
+      <span class="metric-value">{{ data.reservedProperties }}</span>
+    </div>
+  </div>
+
+  <div class="glass-card metric-card">
+    <div class="metric-icon bg-maroon">
+      <mat-icon>build</mat-icon>
+    </div>
+    <div class="metric-content">
+      <span class="metric-label">Maintenance</span>
+      <span class="metric-value">{{ data.maintenanceProperties }}</span>
+    </div>
+  </div>
+
+  <!-- Recent Activity Feed -->
+  <div class="glass-card activity-feed p-4">
+    <h3 class="mt-0 mb-3 font-semibold d-flex align-center gap-1">
+      <mat-icon color="accent">history</mat-icon> Recent Activity
+    </h3>
+    
+    <div *ngIf="data.recentActivities.length === 0" class="text-muted text-center py-4">
+      No recent activity.
+    </div>
+
+    <div class="activity-list">
+      <div *ngFor="let act of data.recentActivities" class="activity-item d-flex gap-3 align-center mb-3">
+        <div class="activity-icon-sm" [ngClass]="act.type">
+          <mat-icon>{{ act.type === 'rental' ? 'real_estate_agent' : (act.type === 'inquiry' ? 'contact_mail' : 'update') }}</mat-icon>
+        </div>
+        <div class="flex-1">
+          <div class="text-body">{{ act.description }}</div>
+          <div class="text-small text-muted">{{ act.occurredAt | date:'medium' }}</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+

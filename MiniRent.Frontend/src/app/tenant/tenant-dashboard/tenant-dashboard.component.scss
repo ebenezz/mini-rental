@@ -1,0 +1,149 @@
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.welcome-section {
+  h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.5rem;
+    color: #3a1012;
+  }
+}
+
+.section-title {
+  font-family: 'Outfit', sans-serif;
+  font-size: 1.25rem;
+  font-weight: 600;
+  color: #3a1012;
+  border-left: 4px solid #d4af37;
+  padding-left: 12px;
+  margin-bottom: 1.5rem !important;
+}
+
+.active-lease-card {
+  border-radius: 16px;
+  overflow: hidden;
+  border: none;
+  box-shadow: 0 8px 32px rgba(58, 16, 18, 0.08) !important;
+
+  .lease-header-img {
+    height: 180px;
+    background-color: #dbd0c2;
+    background-size: cover;
+    background-position: center;
+    position: relative;
+
+    .status-overlay {
+      position: absolute;
+      top: 16px;
+      right: 16px;
+      background: #d4af37;
+      color: white;
+      padding: 4px 12px;
+      border-radius: 20px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+    }
+  }
+
+  .lease-details {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.5rem;
+
+    .detail-item {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+
+      .label {
+        font-size: 0.75rem;
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
+        color: #9d8062;
+      }
+
+      .value {
+        font-weight: 600;
+        color: #3a1012;
+        font-size: 1.1rem;
+      }
+
+      &.rent .value {
+        color: #d4af37;
+        font-size: 1.4rem;
+      }
+    }
+  }
+}
+
+.inquiry-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.inquiry-card {
+  background: white;
+  border-radius: 12px;
+  padding: 16px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border: 1px solid #dbd0c2;
+  transition: all 0.3s ease;
+
+  &:hover {
+    border-color: #d4af37;
+    background: #dbd0c2;
+    transform: translateX(4px);
+  }
+
+  .inquiry-info {
+    .prop-title {
+      font-weight: 600;
+      color: #3a1012;
+      display: block;
+      margin-bottom: 2px;
+    }
+    .date {
+      font-size: 0.8rem;
+      color: #9d8062;
+    }
+  }
+}
+
+.empty-state {
+  background: rgba(255, 255, 255, 0.5);
+  border: 2px dashed #dbd0c2;
+  border-radius: 16px;
+  padding: 3rem;
+
+  .large-icon {
+    font-size: 48px;
+    width: 48px;
+    height: 48px;
+    color: #dbd0c2;
+  }
+}
+
+.quick-stats {
+  .stat-card {
+    text-align: center;
+    padding: 24px;
+    
+    .stat-val {
+      font-size: 2rem;
+      font-weight: 700;
+      color: #3a1012;
+      display: block;
+    }
+    .stat-lbl {
+      color: #9d8062;
+      font-size: 0.85rem;
+    }
+  }
+}
+
