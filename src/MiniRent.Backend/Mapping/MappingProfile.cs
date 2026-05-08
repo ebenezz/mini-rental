@@ -50,6 +50,13 @@ public class MappingProfile : Profile
         CreateMap<Notification, MiniRent.Backend.Dtos.Notification.NotificationDto>()
             .ConstructUsing(n => new MiniRent.Backend.Dtos.Notification.NotificationDto(
                 n.Id, n.Title, n.Message, n.Type.ToString(), n.IsRead, n.RelatedEntityId, n.RelatedEntityType, n.CreatedAt));
+
+        // Dto -> Entity Maps
+        CreateMap<CreatePropertyDto, Property>();
+        CreateMap<UpdatePropertyDto, Property>();
+        CreateMap<CreateRentalDto, RentalRecord>();
+        CreateMap<UpdateRentalDto, RentalRecord>();
+        CreateMap<CreateInquiryDto, RentalInquiry>();
     }
 }
 

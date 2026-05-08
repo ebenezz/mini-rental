@@ -1,0 +1,75 @@
+.detail-container {
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.rating-badge {
+  background: rgba(255, 193, 7, 0.1);
+  padding: 4px 12px;
+  border-radius: 20px;
+  
+  .star-icon {
+    font-size: 20px;
+    width: 20px;
+    height: 20px;
+  }
+}
+
+.grid-layout {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: 1.5rem;
+
+  @media (max-width: 900px) {
+    grid-template-columns: 1fr;
+  }
+}
+
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 1.5rem;
+}
+
+.stat-item {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+
+  mat-icon {
+    font-size: 2rem;
+    width: 2rem;
+    height: 2rem;
+  }
+}
+
+.rental-history-item {
+  background: rgba(255, 255, 255, 0.05);
+  border-left: 3px solid var(--primary-color);
+}
+
+.text-large {
+  font-size: 1.25rem;
+}
+
+.property-link {
+  text-decoration: none;
+  color: inherit;
+  &:hover {
+    color: var(--primary-color);
+  }
+}
+
+.property-hero {
+  width: 100%;
+  height: 400px;
+  overflow: hidden;
+  
+  .hero-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 16px;
+  }
+}
+

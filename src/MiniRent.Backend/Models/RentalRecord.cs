@@ -17,6 +17,7 @@ public class RentalRecord : BaseEntity
     public bool IsActive => Status == RentalStatus.Active;
 
     // Computed
+    [System.ComponentModel.DataAnnotations.Schema.NotMapped]
     public decimal? TotalPaid { get; set; }
 
     // Navigation

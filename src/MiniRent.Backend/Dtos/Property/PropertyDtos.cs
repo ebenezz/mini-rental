@@ -42,6 +42,7 @@ public class CreatePropertyDto
     [Range(1, 1000000)] public decimal MonthlyRent { get; set; }
     [StringLength(1000)] public string? Description { get; set; }
     public string? ImageUrl { get; set; }
+    public Microsoft.AspNetCore.Http.IFormFile? Image { get; set; }
 }
 
 public class UpdatePropertyDto
@@ -54,6 +55,7 @@ public class UpdatePropertyDto
     [Range(1, 1000000)] public decimal MonthlyRent { get; set; }
     [StringLength(1000)] public string? Description { get; set; }
     public string? ImageUrl { get; set; }
+    public Microsoft.AspNetCore.Http.IFormFile? Image { get; set; }
 }
 
 public record PropertyFilterDto(
@@ -74,3 +76,5 @@ public record PagedResult<T>(
     int PageSize,
     int TotalPages
 );
+
+public record PropertyStatusUpdateDto(string Status);

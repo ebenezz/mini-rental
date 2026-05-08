@@ -91,14 +91,19 @@ export class RentalFormDialogComponent implements OnInit {
     if (this.form.invalid) return;
 
     this.saving = true;
-    // For edit, we only send updatable fields
+    const rawValue = this.form.getRawValue();
+    const formattedPhone = `${rawValue.countryCode}${rawValue.phoneNumber}`;
+
     const payload = this.isEdit 
       ? { 
-          tenantName: this.form.value.tenantName, 
-          tenantPhone: this.form.value.tenantPhone, 
-          notes: this.form.value.notes 
+          tenantName: rawValue.tenantName, 
+          tenantPhone: formattedPhone, 
+          notes: rawValue.notes 
         }
-      : this.form.getRawValue(); // gets disabled fields too
+      : {
+          ...rawValue,
+          tenantPhone: formattedPhone
+        };
 
     const req = this.isEdit 
       ? this.api.put(`/rentals/${this.data.id}`, payload)

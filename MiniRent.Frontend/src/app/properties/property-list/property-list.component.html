@@ -1,0 +1,158 @@
+<div class="d-flex justify-between align-center mb-4 mt-2">
+  <div class="d-flex align-center gap-3">
+    <!-- Back button only for guests -->
+    <button mat-icon-button class="back-btn" routerLink="/" *ngIf="!(auth.currentUser$ | async)" matTooltip="Back to Home">
+      <mat-icon>arrow_back</mat-icon>
+    </button>
+    <h2 class="m-0 font-bold" style="font-family: 'Playfair Display', serif; font-size: 2.2rem; color: #3a1012; letter-spacing: -0.02em;">
+      Exclusive Portfolio
+    </h2>
+  </div>
+  
+  <div class="d-flex align-center gap-3">
+    <!-- Login button only for guests -->
+    <button mat-stroked-button color="primary" class="login-btn-luxury" routerLink="/login" *ngIf="!(auth.currentUser$ | async)">
+      Sign In
+    </button>
+    
+    <!-- Add property only for admins -->
+    <button mat-flat-button color="primary" class="add-btn-luxury" (click)="openDialog()" *ngIf="auth.isAdmin()">
+      <mat-icon>add</mat-icon> Add Property
+    </button>
+  </div>
+</div>
+
+<div class="filters-container glass-card mb-4 p-4">
+  <div class="filter-row">
+    <mat-form-field appearance="fill" class="search-field">
+      <mat-icon matPrefix>search</mat-icon>
+      <input matInput [(ngModel)]="filters.addressSearch" (keyup.enter)="loadProperties()" placeholder="Search Address or Title...">
+    </mat-form-field>
+
+    <mat-form-field appearance="fill" class="filter-field">
+      <mat-select [(ngModel)]="filters.status" (selectionChange)="loadProperties()" placeholder="Status">
+        <mat-option value="">All Statuses</mat-option>
+        <mat-option value="Available">Available</mat-option>
+        <mat-option value="Rented">Rented</mat-option>
+        <mat-option value="Reserved">Reserved</mat-option>
+        <mat-option value="Maintenance">Maintenance</mat-option>
+      </mat-select>
+    </mat-form-field>
+
+    <mat-form-field appearance="fill" class="filter-field-sm">
+      <mat-select [(ngModel)]="filters.bedrooms" (selectionChange)="loadProperties()" placeholder="Beds">
+        <mat-option [value]="null">Any Beds</mat-option>
+        <mat-option [value]="1">1 Bed</mat-option>
+        <mat-option [value]="2">2 Beds</mat-option>
+        <mat-option [value]="3">3 Beds</mat-option>
+        <mat-option [value]="4">4+ Beds</mat-option>
+      </mat-select>
+    </mat-form-field>
+
+    <div class="range-group">
+      <mat-form-field appearance="fill" class="range-field">
+        <input matInput type="number" [(ngModel)]="filters.minRent" (blur)="loadProperties()" placeholder="Min Rent">
+        <span matPrefix class="currency-prefix">$</span>
+      </mat-form-field>
+      <span class="range-separator">-</span>
+      <mat-form-field appearance="fill" class="range-field">
+        <input matInput type="number" [(ngModel)]="filters.maxRent" (blur)="loadProperties()" placeholder="Max Rent">
+        <span matPrefix class="currency-prefix">$</span>
+      </mat-form-field>
+    </div>
+
+    <mat-form-field appearance="fill" class="filter-field">
+      <mat-select [(ngModel)]="filters.sortBy" (selectionChange)="loadProperties()" placeholder="Sort By">
+        <mat-option value="rent_asc">Rent: Low to High</mat-option>
+        <mat-option value="rent_desc">Rent: High to Low</mat-option>
+      </mat-select>
+    </mat-form-field>
+    
+    <button mat-stroked-button color="accent" (click)="resetFilters()" class="clear-btn">
+      <mat-icon>restart_alt</mat-icon> Reset
+    </button>
+  </div>
+</div>
+
+<div class="property-grid-container">
+  <div class="loading-shade" *ngIf="loading">
+    <mat-spinner diameter="40"></mat-spinner>
+  </div>
+
+  <div class="property-grid" *ngIf="!loading && dataSource.length > 0">
+    <mat-card *ngFor="let p of dataSource" class="property-card glass-card">
+      <div class="card-image-wrapper" [routerLink]="['/properties', p.id]">
+        <img [src]="getImageUrl(p.imageUrl)" alt="Property" class="card-img">
+        <span class="status-badge badge" [ngClass]="{
+          'badge-success': p.status === 'Available',
+          'badge-danger': p.status === 'Rented',
+          'badge-warning': p.status === 'Reserved',
+          'badge-secondary': p.status === 'Maintenance'
+        }">{{ p.status }}</span>
+      </div>
+
+      <mat-card-content class="p-3">
+        <div class="d-flex justify-between align-start mb-2">
+          <h3 class="m-0 property-title" [routerLink]="['/properties', p.id]">{{ p.title }}</h3>
+          <div class="property-price">${{ p.monthlyRent | number:'1.0-0' }}<small>/mo</small></div>
+        </div>
+        
+        <div class="text-muted text-small mb-3 d-flex align-center gap-1">
+          <mat-icon class="text-tiny">location_on</mat-icon>
+          {{ p.address }}
+        </div>
+
+        <div class="d-flex gap-4 text-small property-specs">
+          <div class="d-flex align-center gap-1">
+            <mat-icon>king_bed</mat-icon>
+            <span>{{ p.bedrooms }} Beds</span>
+          </div>
+          <div class="d-flex align-center gap-1">
+            <mat-icon>square_foot</mat-icon>
+            <span>{{ p.areaSqm }} m²</span>
+          </div>
+        </div>
+      </mat-card-content>
+
+      <mat-divider></mat-divider>
+
+      <mat-card-actions class="p-2 d-flex justify-between align-center">
+        <button mat-button color="primary" [routerLink]="['/properties', p.id]">
+          View Details
+        </button>
+        
+        <div *ngIf="auth.isAdmin()">
+          <button mat-icon-button [matMenuTriggerFor]="cardMenu">
+            <mat-icon>more_vert</mat-icon>
+          </button>
+          <mat-menu #cardMenu="matMenu" class="glass-menu">
+            <button mat-menu-item (click)="openDialog(p.id)">
+              <mat-icon>edit</mat-icon><span>Edit</span>
+            </button>
+            <button mat-menu-item (click)="changeStatus(p.id, 'Available')" *ngIf="p.status !== 'Available'">
+              <mat-icon color="primary">check_circle</mat-icon><span>Mark Available</span>
+            </button>
+            <button mat-menu-item (click)="deleteProperty(p.id)">
+              <mat-icon color="warn">delete</mat-icon><span class="text-accent">Delete</span>
+            </button>
+          </mat-menu>
+        </div>
+      </mat-card-actions>
+    </mat-card>
+  </div>
+
+  <div *ngIf="!loading && dataSource.length === 0" class="empty-state p-5 text-center">
+    <mat-icon class="empty-icon">apartment</mat-icon>
+    <h3>No properties found</h3>
+    <p class="text-muted">Try adjusting your filters or search criteria.</p>
+  </div>
+
+  <mat-paginator [length]="totalCount"
+                 [pageSize]="filters.pageSize"
+                 [pageSizeOptions]="[6, 12, 24]"
+                 (page)="onPageChange($event)"
+                 aria-label="Select page"
+                 class="mt-4">
+  </mat-paginator>
+</div>
+
